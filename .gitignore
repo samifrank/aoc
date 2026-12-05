@@ -1,1 +1,2 @@
-intput.txt
+.venv
+*__pycache__*
