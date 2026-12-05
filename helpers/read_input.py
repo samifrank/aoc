@@ -4,9 +4,12 @@ def read_input_as_list(day_n: int, year:int = 2020, file_name: str = "input.txt"
     with open(f"{year}/day{day_n}/{file_name}", "r") as file:
         return [line.strip() for line in file.readlines()]
 
+def read_input_as_split_chars(day_n: int, year:int = 2020, file_name: str = "input.txt") -> list[str]:
+    with open(f"{year}/day{day_n}/{file_name}", "r") as file:
+        return [char for char in file.read()]
 
 def read_input_as_batch(day_n: int, year:int = 2020, file_name: str = "input.txt") -> list[str]:
-    with open(f"2020/day{day_n}/{file_name}", "r") as file:
+    with open(f"{year}/day{day_n}/{file_name}", "r") as file:
         blocks = file.read().split('\n\n')
 
         return [block.replace('\n', ' ').strip() for block in blocks]
