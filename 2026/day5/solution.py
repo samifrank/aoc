@@ -1,4 +1,5 @@
 import re
+from collections import deque
 
 from helpers.read_input import read_input_as_list, split_line
 
@@ -83,23 +84,34 @@ def part_1(input_lst: list[str]) -> int:
     for seq in three_button_sequences:
         microwave_display = 0
         for button in seq:
-            for pattern in M_BUTTONS:
-                if re.fullmatch(pattern, button):
-                    display_val = find_and_apply_operation(
-                        pattern, button, microwave_display
-                    )
-                    microwave_display = display_val
+            microwave_display = find_and_apply_operation(microwave_display, button)
         generated_numbers.add(microwave_display)
 
     return sum(generated_numbers)
 
 
 def part_2(input_lst: list[str]) -> int:
-    pass
+    queue = deque([0])  # display start
+    visited = set(queue)
+
+    while queue:
+        display_val = queue.popleft()
+        # print(f"display_val: {display_val}, queue: {queue}")
+        for button in input_lst:
+            new_display = find_and_apply_operation(display_val, button)
+            if new_display not in visited and new_display <= 9999:
+                # print(f"valid new_display: {new_display}")
+                visited.add(new_display)
+                queue.append(new_display)
+
+    return sum(visited)
 
 
-def find_and_apply_operation(pattern: str, button: str, display_val: int) -> int:
-    return M_BUTTONS[pattern](button, display_val)
+def find_and_apply_operation(display_val: int, button: str) -> int:
+    for pattern, operation in M_BUTTONS.items():
+        if re.fullmatch(pattern, button):
+            return operation(button, display_val)
+    return display_val
 
 
 if __name__ == "__main__":
