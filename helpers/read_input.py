@@ -25,3 +25,6 @@ def convert_to_int_lst(input_list: list[str]) -> list[int]:
 
 def split_line(line: str, split_char: str) -> list[str]:
     return line.split(split_char)
+
+def split_to_char_list(input_list:list[str]) -> list[list[str]]:
+    return [list(row) for row in input_list]
