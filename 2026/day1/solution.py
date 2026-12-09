@@ -1,11 +1,11 @@
 
-from helpers.read_input import read_input_as_list, convert_to_int_lst
+from helpers.read_input import convert_to_int_lst, read_input_as_list
 
 
 def main():
     input_list = convert_to_int_lst(read_input_as_list(day_n=1, year = 2026))
     
-    count_instances = dict()
+    count_instances = {}
     for x in input_list:
         if x in count_instances:
             count_instances[x] +=1
